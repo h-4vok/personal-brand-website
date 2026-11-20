@@ -30,106 +30,116 @@
 
     <section class="flow-section section-pad" aria-labelledby="flow-title">
       <div class="wrap">
-        <div class="section-head"><p class="kicker">FIG. 01 / DESIGN + ORCHESTRATE</p><h2 id="flow-title">Design the workflow.<br><em>Then run it.</em></h2><p>LoopARD helps you design and coordinate an agreed workflow. How agents share work and feedback depends on that design and the harness they run in.</p></div>
-        <figure class="flow-board" aria-labelledby="flow-diagram-title" aria-describedby="flow-diagram-copy">
-          <div class="flow-top"><span>DESIGN THE LOOP · SEE IT WORK</span><span>ONE POSSIBLE WORKFLOW</span></div>
-          <div class="flow-map">
-            <svg class="flow-lines" viewBox="0 0 1320 670" role="img" aria-labelledby="flow-diagram-title flow-diagram-desc">
-              <title id="flow-diagram-title">An example of a coordinated agent workflow</title>
-              <desc id="flow-diagram-desc">One possible workflow: LoopARD helps shape a goal into a specification and checkpoints. This example uses a work planner, five build agents, a shared workspace, and optional independent and adversarial reviews. Findings can go back to agents, or a workflow can ask the user for a decision. A control plane reports run metrics to LoopARD. The workflow and agent exchanges depend on the design and harness.</desc>
-              <g class="diagram-node goal-node">
-                <rect x="30" y="260" width="170" height="132"/>
-                <text class="node-no" x="48" y="285">01 / YOUR INPUT</text>
-                <text class="node-title" x="48" y="327">Your goal</text>
-                <text class="node-copy" x="48" y="351">Say what should change</text>
-              </g>
-
-              <g class="diagram-node loopard-node">
-                <rect x="250" y="245" width="210" height="160"/>
-                <text class="node-no" x="270" y="272">02 / SPEC + CONTROL</text>
-                <text class="loopard-title" x="270" y="305">LoopARD</text>
-                <text class="loopard-copy" x="270" y="327">Goal · roles · checks</text>
-                <image href="{{ $controlRoom.RelPermalink }}" x="278" y="330" width="174" height="70" preserveAspectRatio="xMidYMid meet"/>
-              </g>
-
-              <g class="diagram-node planner-node">
-                <rect x="500" y="80" width="200" height="115"/>
-                <text class="node-no" x="518" y="105">03 / EXAMPLE PLANNER</text>
-                <text class="node-title-small" x="518" y="132">Plan the work</text>
-                <text class="node-copy" x="518" y="154">Tasks + dependencies</text>
-                <text class="node-copy" x="518" y="174">Acceptance checks</text>
-              </g>
-
-              <text class="agent-group-label" x="760" y="31">04 / FIVE BUILD AGENTS</text>
-              <g class="diagram-agent agent-one"><rect x="760" y="54" width="220" height="56"/><circle class="agent-avatar" cx="783" cy="82" r="13"/><path class="agent-rosette" d="M778 82c0-5 8-8 11-3 4 6-3 11-8 8-2-1-3-3-3-5Z"/><circle class="agent-core" cx="784" cy="82" r="2"/><text class="agent-name" x="805" y="78">Build 01</text><text class="agent-task" x="805" y="95">UI changes</text></g>
-              <g class="diagram-agent agent-two"><rect x="760" y="126" width="220" height="56"/><circle class="agent-avatar" cx="783" cy="154" r="13"/><path class="agent-rosette" d="M778 154c0-5 8-8 11-3 4 6-3 11-8 8-2-1-3-3-3-5Z"/><circle class="agent-core" cx="784" cy="154" r="2"/><text class="agent-name" x="805" y="150">Build 02</text><text class="agent-task" x="805" y="167">API changes</text></g>
-              <g class="diagram-agent agent-three"><rect x="760" y="198" width="220" height="56"/><circle class="agent-avatar" cx="783" cy="226" r="13"/><path class="agent-rosette" d="M778 226c0-5 8-8 11-3 4 6-3 11-8 8-2-1-3-3-3-5Z"/><circle class="agent-core" cx="784" cy="226" r="2"/><text class="agent-name" x="805" y="222">Build 03</text><text class="agent-task" x="805" y="239">Test coverage</text></g>
-              <g class="diagram-agent agent-four"><rect x="760" y="270" width="220" height="56"/><circle class="agent-avatar" cx="783" cy="298" r="13"/><path class="agent-rosette" d="M778 298c0-5 8-8 11-3 4 6-3 11-8 8-2-1-3-3-3-5Z"/><circle class="agent-core" cx="784" cy="298" r="2"/><text class="agent-name" x="805" y="294">Build 04</text><text class="agent-task" x="805" y="311">Docs + examples</text></g>
-              <g class="diagram-agent agent-five"><rect x="760" y="342" width="220" height="56"/><circle class="agent-avatar" cx="783" cy="370" r="13"/><path class="agent-rosette" d="M778 370c0-5 8-8 11-3 4 6-3 11-8 8-2-1-3-3-3-5Z"/><circle class="agent-core" cx="784" cy="370" r="2"/><text class="agent-name" x="805" y="366">Build 05</text><text class="agent-task" x="805" y="383">Integration</text></g>
-
-              <g class="diagram-node workspace-node">
-                <rect x="1020" y="195" width="260" height="135"/>
-                <text class="node-no" x="1040" y="222">05 / EXAMPLE WORKSPACE</text>
-                <text class="node-title-small" x="1040" y="250">Changes meet here</text>
-                <text class="node-copy" x="1040" y="274">One branch · one build</text>
-                <path class="workspace-mark" d="M1040 294h218m-218 12h160"/>
-              </g>
-
-              <g class="diagram-node review-node">
-                <rect x="760" y="445" width="220" height="96"/>
-                <text class="node-no" x="778" y="470">06A / OPTIONAL · INDEPENDENT</text>
-                <text class="node-title-small" x="778" y="498">Review</text>
-                <text class="node-copy" x="778" y="519">Check requirements + quality</text>
-              </g>
-              <g class="diagram-node adversarial-node">
-                <rect x="1020" y="445" width="260" height="96"/>
-                <text class="node-no" x="1038" y="470">06B / OPTIONAL · ADVERSARIAL</text>
-                <text class="node-title-small" x="1038" y="498">Try to break the work</text>
-                <text class="node-copy" x="1038" y="519">Send findings back to builders</text>
-              </g>
-
-              <g class="diagram-node control-node">
-                <rect x="30" y="490" width="250" height="110"/>
-                <text class="node-no" x="48" y="516">07 / CONTROL PLANE</text>
-                <text class="node-title-small" x="48" y="544">Watch the run</text>
-                <text class="node-copy" x="48" y="565">Progress · blockers · usage</text>
-                <text class="node-copy" x="48" y="584">Metrics back to LoopARD</text>
-              </g>
-
-              <g class="wires" aria-hidden="true">
-                <path class="wire goal-wire" d="M200 326 H250"/>
-                <path class="wire spec-wire" d="M460 325 H480 V137 H500"/>
-                <path class="wire planner-trunk" d="M700 137 H730 V370"/>
-                <path class="wire planner-branch" d="M730 82 H760"/>
-                <path class="wire planner-branch" d="M730 154 H760"/>
-                <path class="wire planner-branch" d="M730 226 H760"/>
-                <path class="wire planner-branch" d="M730 298 H760"/>
-                <path class="wire planner-branch" d="M730 370 H760"/>
-                <path class="wire build-branch" d="M980 82 H1000"/>
-                <path class="wire build-branch" d="M980 154 H1000"/>
-                <path class="wire build-branch" d="M980 226 H1000"/>
-                <path class="wire build-branch" d="M980 298 H1000"/>
-                <path class="wire build-branch" d="M980 370 H1000"/>
-                <path class="wire build-trunk" d="M1000 82 V370 M1000 260 H1020"/>
-                <path class="wire review-branch" d="M1150 330 V415 H870 V445"/>
-                <path class="wire review-branch" d="M1150 330 V445"/>
-                <path class="wire return-wire" d="M870 541 V590 H490 V405 H420"/>
-                <path class="wire return-wire" d="M1150 541 V620 H520 V405 H390"/>
-
-
-
-
-
-                <path class="wire metrics-wire" d="M1280 260 H1300 V650 H155 V600"/>
-                <path class="wire metrics-return" d="M155 490 V430 H355 V405"/>
-              </g>
-
-              <circle class="packet packet-goal" r="6"><animateMotion dur="3s" repeatCount="indefinite" path="M200 326 H250"/></circle>
+        <div class="section-head">
+          <p class="kicker">Development example / Multi-agent orchestration</p>
+          <h2 id="flow-title">One goal.<br><em>A coordinated team.</em></h2>
+          <p class="workflow-definition">A <dfn>loop</dfn> is a cycle of planning, building, checking results and refining the work. A <dfn>harness</dfn> is the host environment that runs the agents and determines how they can exchange work and feedback.</p>
+        </div>
+        <figure class="workflow-board" aria-labelledby="workflow-title" aria-describedby="workflow-caption">
+          <header class="workflow-header" id="workflow-title">Example workflow <span aria-hidden="true">/</span> Build an analytics dashboard</header>
+          <div class="workflow-map">
+            <svg class="workflow-routes" aria-hidden="true" focusable="false">
+              <defs>
+                <marker id="workflow-return-arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto">
+                  <path d="M1 1l4 2-4 2"/>
+                </marker>
+              </defs>
+              <path class="workflow-review-route"/>
+              <path class="workflow-feedback-route"/>
+              <path class="workflow-feedback-route" marker-end="url(#workflow-return-arrow)"/>
+              <path class="workflow-feedback-route" marker-end="url(#workflow-return-arrow)"/>
             </svg>
+            <div class="workflow-step workflow-goal">
+              <div class="workflow-card">
+                <span class="workflow-label">Your goal</span>
+                <h3>Build an analytics dashboard</h3>
+                <p>Make key metrics easy to find with charts and filters.</p>
+              </div>
+            </div>
+            {{ $mapLead := $controlRoom.Resize "224x webp q82" }}
+            <div class="workflow-step workflow-lead">
+              <div class="workflow-card">
+                <span class="workflow-label">Orchestrator</span>
+                <h3>LoopARD</h3>
+                <p>Agree on the goal, scope and checks together.</p>
+                <img src="{{ $mapLead.RelPermalink }}" width="{{ $mapLead.Width }}" height="{{ $mapLead.Height }}" alt="" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="workflow-step workflow-plan">
+              <div class="workflow-card">
+                <span class="workflow-label">Plan</span>
+                <h3>Plan the work</h3>
+                <p>Split the work, assign roles and agree how to verify the result.</p>
+              </div>
+            </div>
+            <div class="workflow-step workflow-team">
+              <div class="workflow-card">
+                <h3 class="workflow-label" id="workflow-team-title">Parallel specialists</h3>
+                <ul aria-labelledby="workflow-team-title">
+                  {{ $agents := slice
+                    (dict "id" "frontend" "name" "Frontend agent" "task" "Builds charts and filters.")
+                    (dict "id" "backend" "name" "Backend agent" "task" "Builds APIs and data queries.")
+                    (dict "id" "tests" "name" "Test agent" "task" "Checks metrics and key flows.")
+                    (dict "id" "insights" "name" "Insights agent" "task" "Analyzes data and produces insights.")
+                  }}
+                  {{ range $agents }}
+                    {{ $portrait := (resources.Get (printf "images/resources/loopard/agent-%s.png" .id)).Resize "192x webp q84" }}
+                    <li>
+                      <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="" loading="lazy" decoding="async">
+                      <div><h4>{{ .name }}</h4><p>{{ .task }}</p></div>
+                    </li>
+                  {{ end }}
+                </ul>
+              </div>
+            </div>
+            <div class="workflow-step workflow-workspace">
+              <div class="workflow-card">
+                <span class="workflow-label">Shared workspace</span>
+                <h3>Integrate the build</h3>
+                <p>Combine charts, APIs and tests in one branch.</p>
+                <div class="workflow-preview" aria-hidden="true">
+                  <span>Analytics overview</span>
+                  <svg viewBox="0 0 180 58" width="180" height="58" focusable="false">
+                    <path class="workflow-preview-grid" d="M0 12H180M0 30H180M0 48H180"/>
+                    <path class="workflow-preview-area" d="M0 48C12 46 16 37 28 39S46 46 57 34S76 25 88 30S103 20 115 22S133 30 145 16S168 18 180 5V58H0Z"/>
+                    <path class="workflow-preview-trend" d="M0 48C12 46 16 37 28 39S46 46 57 34S76 25 88 30S103 20 115 22S133 30 145 16S168 18 180 5"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="workflow-step workflow-decision">
+              <div class="workflow-card">
+                <span class="workflow-label">Human decision</span>
+                <h3>Your call</h3>
+                <p>Review the result and decide whether to ship, revise or run another pass.</p>
+              </div>
+            </div>
+            <div class="workflow-reviews">
+              <section class="workflow-card">
+                <span class="workflow-label">Optional</span>
+                <h3>Independent review</h3>
+                <p>Check the build against the agreed requirements.</p>
+              </section>
+              <section class="workflow-card">
+                <span class="workflow-label">Optional</span>
+                <h3>Adversarial review</h3>
+                <p>Challenge assumptions and look for edge cases.</p>
+              </section>
+              <p class="workflow-feedback"><span aria-hidden="true">↶</span> Findings from either review go back to the plan and specialists for another pass.</p>
+            </div>
+            <ul class="workflow-legend" aria-hidden="true">
+              <li>Main path</li>
+              <li>Optional review</li>
+              <li>Feedback</li>
+            </ul>
           </div>
-          <div class="flow-bottom"><span id="flow-diagram-copy">This example uses a planner and shared workspace; add independent or adversarial review where useful. Route findings between agents or ask you for a decision—the exchanges supported depend on the workflow and harness.</span><span>DESIGN THE FEEDBACK PATH</span></div>
+          <figcaption id="workflow-caption">This is one possible workflow. The design and harness determine how feedback travels and whether active agents pause for your decision.</figcaption>
         </figure>
       </div>
+      {{ $landscape := (resources.Get "images/resources/loopard/field-guide-landscape.png").Crop "2172x410 Bottom" }}
+      {{ $landscapeWide := $landscape.Resize "1560x webp q82" }}
+      {{ $landscapeSmall := $landscape.Resize "720x webp q82" }}
+      <img class="workflow-landscape" src="{{ $landscapeWide.RelPermalink }}" srcset="{{ $landscapeSmall.RelPermalink }} 720w, {{ $landscapeWide.RelPermalink }} 1560w" sizes="(min-width: 1560px) 1560px, 100vw" width="{{ $landscapeWide.Width }}" height="{{ $landscapeWide.Height }}" alt="" loading="lazy" decoding="async">
     </section>
     <section class="method section-pad" id="method" aria-labelledby="method-title">
       <div class="wrap method-grid">
