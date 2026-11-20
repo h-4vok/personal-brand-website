@@ -1,0 +1,4 @@
+{{ $styles := resources.Get "css/components/claude-desktop-window.css" | minify | fingerprint "sha384" }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" crossorigin="anonymous">
+{{ $script := resources.Get "js/claude-desktop-window.js" | minify | fingerprint "sha384" }}
+<script type="module" src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous"></script>

@@ -1,19 +1,22 @@
 {{ $state := .state }}
-<article class="claude-window claude-window-{{ $state }}" aria-label="Claude desktop interface mockup, {{ $state }} state" id="{{ .id }}">
+{{ $conversation := .conversation }}
+{{ $title := "Team onboarding review" }}
+{{ with $conversation }}{{ $title = .title }}{{ end }}
+<article class="claude-window {{ if $conversation }}claude-window-preview{{ else }}claude-window-{{ $state }}{{ end }}" aria-label="{{ if $conversation }}Illustrative Claude conversation{{ else }}Claude desktop interface mockup, {{ $state }} state{{ end }}"{{ with .id }} id="{{ . }}"{{ end }}{{ if in (slice "conversation" "orchestration") $state }} data-claude-animate{{ end }}>
   <div class="claude-window-menubar" aria-hidden="true">
     <strong>Claude</strong>
     <span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span>
     <span class="claude-window-menu-time">Wed Nov 11&nbsp; 17:51</span>
   </div>
-  <div class="claude-window-titlebar">
+  <div class="claude-window-titlebar"{{ with $conversation }} aria-hidden="true"{{ end }}>
     <div class="claude-window-lights" aria-hidden="true"><i></i><i></i><i></i></div>
     <span class="claude-window-brand"><span class="claude-window-spark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9"/><circle cx="16" cy="16" r="3"/></svg></span> Claude</span>
-    {{ if ne $state "empty" }}<span class="claude-window-session-title">LoopARD · Team onboarding review</span>{{ end }}
+    {{ if ne $state "empty" }}<span class="claude-window-session-title">LoopARD · {{ $title }}</span>{{ end }}
     <span class="claude-window-top-actions" aria-hidden="true"><i></i><i></i><i></i></span>
   </div>
 
   <div class="claude-window-workspace">
-    <aside class="claude-sidebar" aria-label="Claude navigation">
+    <aside class="claude-sidebar"{{ if $conversation }} aria-hidden="true"{{ else }} aria-label="Claude navigation"{{ end }}>
       <nav class="claude-sidebar-primary" aria-label="Main navigation">
         <span class="claude-sidebar-item"><b aria-hidden="true">＋</b> New</span>
         <span class="claude-sidebar-item"><b aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="6.8" cy="6.8" r="4.4"/><path d="m10.2 10.2 3 3"/></svg></b> Search</span>
@@ -28,10 +31,12 @@
       </div>
       <div class="claude-sidebar-group claude-sidebar-recent">
         <span class="claude-sidebar-label">RECENTS</span>
-        <span>Team onboarding review</span>
-        <span>Shape the first-run loop</span>
-        <span>Review agent handoffs</span>
-        <span>LoopARD launch notes</span>
+        <span>{{ $title }}</span>
+        {{ if not $conversation }}
+          <span>Shape the first-run loop</span>
+          <span>Review agent handoffs</span>
+          <span>LoopARD launch notes</span>
+        {{ end }}
       </div>
       <div class="claude-sidebar-account"><span class="claude-sidebar-avatar">CG</span> Christian Guzman</div>
     </aside>
@@ -56,6 +61,20 @@
         </div>
       </section>
     {{ else if eq $state "conversation" }}
+      {{ with $conversation }}
+      <div class="claude-chat">
+        <div class="claude-chat-thread">
+          {{ range .turns }}
+            <div class="claude-message claude-message-user"><p><span class="claude-message-speaker">You: </span>{{ .prompt }}</p></div>
+            <div class="claude-message claude-message-assistant">
+              <span class="claude-message-speaker"><span class="claude-window-spark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9"/><circle cx="16" cy="16" r="3"/></svg></span> Claude</span>
+              <p>{{ .reply }}</p>
+            </div>
+          {{ end }}
+        </div>
+        <div class="claude-chat-composer" aria-hidden="true"><div class="claude-composer"><p>Reply to LoopARD…</p><div class="claude-composer-tools"><span>＋</span><span>LoopARD&nbsp;⌄</span><span class="claude-composer-send">↑</span></div></div></div>
+      </div>
+      {{ else }}
       <section class="claude-chat" aria-label="Conversation about a team onboarding review">
         <div class="claude-chat-thread">
           <div class="claude-message claude-message-user"><p>Help me find where new teams get stuck.</p></div>
@@ -73,6 +92,7 @@
         </div>
         <div class="claude-chat-composer"><div class="claude-composer"><p><span class="claude-composer-draft claude-composer-draft-first" aria-hidden="true">Help me find where new teams get stuck.</span><span class="claude-composer-draft claude-composer-draft-followup" aria-hidden="true">Yes. Let’s start with those three steps.</span><span class="claude-composer-ready">Reply to LoopARD…</span></p><div class="claude-composer-tools"><span aria-hidden="true">＋</span><span>LoopARD&nbsp;⌄</span><span>Sonnet 5.5&nbsp; Medium</span><span class="claude-composer-send" aria-hidden="true">↑</span></div></div><small>LoopARD helps design the work; you decide when the run begins.</small></div>
       </section>
+      {{ end }}
     {{ else }}
       <section class="claude-chat claude-chat-split" aria-label="Conversation with agent orchestration panel">
         <div class="claude-chat-conversation">

@@ -147,80 +147,18 @@
           <p class="kicker">FIG. 02 / THE METHOD</p>
           <h2 id="method-title">A loop you<br>can <em>shape.</em></h2>
           <p>Agree the plan before agents start. Review what changes as the work develops. Adjust the next step together.</p>
-          <span class="side-note">THE PLAN IS A WORKING DOCUMENT, NOT A PROMISE.</span>
         </div>
-        <figure class="loop-plate" aria-labelledby="method-diagram-title" aria-describedby="method-diagram-copy">
-          <div class="plate-top"><span>GOAL → AGENTS → FEEDBACK</span><span>ORCHESTRATION EVOLVES</span></div>
-          <div class="loop-diagram-scroll">
-            <span class="diagram-scroll-hint" aria-hidden="true">SWIPE TO FOLLOW →</span>
-            <svg class="loop-diagram" viewBox="0 0 1000 500" role="img" aria-labelledby="method-diagram-title method-diagram-desc">
-              <title id="method-diagram-title">A loop that grows with the work</title>
-              <desc id="method-diagram-desc">The diagram evolves from one person working with two agents, to parallel loops, then coordinated agent groups with metrics and independent review.</desc>
-
-              <g class="loop-scene loop-scene-one">
-                <text class="scene-kicker" x="42" y="46">LOOP 01 / TWO AGENTS</text>
-                <path class="diagram-wire" d="M190 250 H342"/>
-                <path class="diagram-wire" d="M515 230 H590 V165 H665"/>
-                <path class="diagram-wire" d="M515 270 H590 V335 H665"/>
-                <g class="diagram-person"><rect x="42" y="214" width="148" height="72"/><text class="diagram-label" x="91" y="255">YOU</text></g>
-                <g class="diagram-orchestrator"><rect x="342" y="205" width="173" height="90" rx="2"/><image href="{{ $controlRoom.RelPermalink }}" x="395" y="211" width="70" height="42" preserveAspectRatio="xMidYMid slice"/><text x="365" y="276">LoopARD</text></g>
-                <g class="diagram-agent"><rect x="665" y="130" width="230" height="70"/><circle cx="690" cy="165" r="10"/><text class="diagram-label" x="714" y="170">AGENT</text></g>
-                <g class="diagram-agent"><rect x="665" y="300" width="230" height="70"/><circle cx="690" cy="335" r="10"/><text class="diagram-label" x="714" y="340">AGENT</text></g>
-              </g>
-
-              <g class="loop-scene loop-scene-two">
-                <text class="scene-kicker" x="42" y="46">LOOP 02 / PARALLEL WORK</text>
-                <path class="diagram-wire" d="M158 250 H263"/>
-                <path class="diagram-wire" d="M420 235 H480 V145 H538"/>
-                <path class="diagram-wire" d="M420 250 H538"/>
-                <path class="diagram-wire" d="M420 265 H480 V355 H538"/>
-                <path class="diagram-wire side-loop-link" d="M342 295 V430 H850 V325"/>
-                <g class="diagram-person"><rect x="32" y="214" width="126" height="72"/><text class="diagram-label" x="74" y="255">YOU</text></g>
-                <g class="diagram-orchestrator"><rect x="263" y="205" width="157" height="90"/><image href="{{ $controlRoom.RelPermalink }}" x="309" y="211" width="58" height="42" preserveAspectRatio="xMidYMid slice"/><text x="282" y="276">LoopARD</text></g>
-                <g class="diagram-agent"><rect x="538" y="110" width="174" height="70"/><circle cx="562" cy="145" r="10"/><text class="diagram-label" x="585" y="150">AGENT</text></g>
-                <g class="diagram-agent"><rect x="538" y="215" width="174" height="70"/><circle cx="562" cy="250" r="10"/><text class="diagram-label" x="585" y="255">AGENT</text></g>
-                <g class="diagram-agent"><rect x="538" y="320" width="174" height="70"/><circle cx="562" cy="355" r="10"/><text class="diagram-label" x="585" y="360">AGENT</text></g>
-                <text class="diagram-small" x="770" y="231">PARALLEL LOOP</text>
-                <g class="diagram-side-system"><rect x="740" y="240" width="225" height="85"/><circle cx="780" cy="282" r="10"/><circle cx="925" cy="282" r="10"/></g>
-                <path class="diagram-wire side-loop" d="M790 276 H915"/>
-                <path class="diagram-wire side-loop" d="M915 288 H790"/>
-              </g>
-
-              <g class="loop-scene loop-scene-three">
-                <text class="scene-kicker" x="30" y="40">LOOP 03 / SPECIALISTS + OVERSIGHT</text>
-                <path class="diagram-wire" d="M123 247 H205"/>
-                <path class="diagram-wire" d="M335 230 H365 V112 H390"/>
-                <path class="diagram-wire" d="M335 247 H390"/>
-                <path class="diagram-wire" d="M335 264 H365 V382 H390"/>
-                <path class="diagram-wire metric-wire" d="M545 112 H644"/>
-                <path class="diagram-wire metric-wire" d="M545 247 H644"/>
-                <path class="diagram-wire metric-wire" d="M545 382 H644"/>
-                <path class="diagram-wire metric-wire" d="M670 112 H730"/>
-                <path class="diagram-wire metric-wire" d="M670 247 H730"/>
-                <path class="diagram-wire metric-wire" d="M670 382 H730"/>
-                <path class="diagram-wire metric-wire" d="M730 112 V382 M730 157 H800"/>
-                <path class="diagram-wire" d="M690 247 H748 V272 H800"/>
-                <path class="diagram-wire" d="M920 272 V350"/>
-                <path class="diagram-wire feedback-wire" d="M923 413 V450 H270 V292"/>
-                <g class="diagram-person"><rect x="18" y="207" width="105" height="72"/><text class="diagram-label" x="53" y="248">YOU</text></g>
-                <g class="diagram-orchestrator"><rect x="205" y="202" width="130" height="90"/><image href="{{ $controlRoom.RelPermalink }}" x="243" y="208" width="48" height="42" preserveAspectRatio="xMidYMid slice"/><text x="219" y="276">LoopARD</text></g>
-
-                <g class="diagram-agent-group"><rect x="390" y="78" width="155" height="68"/><circle cx="416" cy="112" r="8"/><circle cx="444" cy="112" r="8"/><circle cx="472" cy="112" r="8"/><circle cx="500" cy="112" r="8"/><text class="diagram-small" x="405" y="165">AGENT GROUP</text></g>
-                <g class="diagram-agent-group"><rect x="390" y="213" width="155" height="68"/><circle cx="416" cy="247" r="8"/><circle cx="444" cy="247" r="8"/><circle cx="472" cy="247" r="8"/><circle cx="500" cy="247" r="8"/><text class="diagram-small" x="405" y="300">AGENT GROUP</text></g>
-                <g class="diagram-agent-group"><rect x="390" y="348" width="155" height="68"/><circle cx="416" cy="382" r="8"/><circle cx="444" cy="382" r="8"/><circle cx="472" cy="382" r="8"/><circle cx="500" cy="382" r="8"/><text class="diagram-small" x="405" y="435">AGENT GROUP</text></g>
-
-                <g class="diagram-metric"><circle cx="657" cy="112" r="13"/><circle cx="657" cy="247" r="13"/><circle cx="657" cy="382" r="13"/><text class="diagram-small" x="625" y="426">METRICS</text></g>
-                <g class="diagram-database"><path d="M800 130v48c0 15 120 15 120 0v-48"/><ellipse cx="860" cy="130" rx="60" ry="14"/><path d="M800 154c0 15 120 15 120 0"/><text class="diagram-small" x="822" y="211">DATABASE</text></g>
-                <g class="diagram-referee"><rect x="800" y="240" width="170" height="64"/><path d="M825 258h24m-12-12v24"/><text class="diagram-label" x="860" y="279">ARBITER</text></g>
-                <g class="diagram-file"><path d="M800 350h105l18 18v45H800Z"/><path d="M905 350v18h18"/><path d="M815 378h88m-88 12h75"/><text class="diagram-small" x="815" y="430">FINDINGS FILE</text></g>
-                <text class="diagram-small feedback-label" x="551" y="471">REVIEW FEEDBACK</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption id="method-diagram-copy" class="plate-caption">The loop stays visible. See how work is coordinated, then adjust it as the run unfolds.</figcaption>
+        {{ $turns := slice
+          (dict "prompt" "Help me build an analytics dashboard." "reply" "Let’s agree on the scope. We could use frontend, backend and test agents, plus an insights agent to analyze the data.")
+          (dict "prompt" "Yes, let’s refine the plan." "reply" "What data should the dashboard cover?")
+        }}
+        <figure class="method-conversation">
+          {{ partial "components/claude-desktop-window.html" (dict "state" "conversation" "conversation" (dict "title" "Analytics dashboard plan" "turns" $turns)) }}
+          <figcaption>Illustrative conversation. You decide when the run begins.</figcaption>
         </figure>
       </div>
     </section>
+
     {{ $methodScript := resources.Get "js/loopard-diagram.js" | js.Build (dict "minify" true) | fingerprint }}
     <script type="module" src="{{ $methodScript.RelPermalink }}" integrity="{{ $methodScript.Data.Integrity }}" crossorigin="anonymous"></script>
 

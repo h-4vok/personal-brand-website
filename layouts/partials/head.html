@@ -161,6 +161,9 @@
 		<link rel="preload" href="{{ $resourceCss.RelPermalink }}" as="style">
 		<link rel="stylesheet" href="{{ $resourceCss.RelPermalink }}" integrity="{{ $resourceCss.Data.Integrity }}" onload="this.onload=null;this.rel='stylesheet'">
 		<noscript><link rel="stylesheet" href="{{ $resourceCss.RelPermalink }}"></noscript>
+		{{ if eq $resourceStyle "loopard" }}
+			{{ partial "components/claude-desktop-assets.html" . }}
+		{{ end }}
 	{{ else }}
 	{{ "<!-- plugins -->" | safeHTML }}
 	{{ $vendorCssParts := slice }}
