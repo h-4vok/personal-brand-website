@@ -7,15 +7,20 @@
 <a class="skip" href="#main">Skip to content</a>
   <header class="nav wrap">
     <a class="brand" href="#top" aria-label="LoopARD, back to top"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="brand-orbit" cx="24" cy="24" r="22"/><path class="brand-loop" d="M15 25a9 9 0 1 1 9 9h-3m0 0 4-4m-4 4 4 4"/><path class="brand-rosette" d="M31 14c4-2 8 2 6 6-1 3-5 5-8 3-3-2-2-7 2-9Z"/><circle class="brand-rosette-core" cx="32" cy="19" r="2"/></svg></span><span>Loop<span>ARD</span></span></a>
-    <nav aria-label="Page navigation"><a href="#method">The method</a><a href="#visibility">Visibility</a><a href="#control">Your control</a><a class="nav-install" href="#install">Get the skill <span aria-hidden="true">↗</span></a></nav>
+    <button class="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="loopard-nav" hidden>
+      Menu <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <nav id="loopard-nav" aria-label="Page navigation"><a href="#method">The method</a><a href="#visibility">Visibility</a><a href="#control">Your control</a><a class="nav-install" href="#install">Get the skill <span aria-hidden="true">↗</span></a></nav>
   </header>
+  {{ $navScript := resources.Get "js/loopard-nav.js" | js.Build (dict "minify" true) | fingerprint }}
+  <script src="{{ $navScript.RelPermalink }}" defer integrity="{{ $navScript.Data.Integrity }}"></script>
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-inner wrap">
         <div class="hero-copy">
           <p class="kicker"><span class="kicker-mark">✳</span> FIELD GUIDE / 001 <span class="kicker-rule"></span> AN AGENT SKILL</p>
           <h1>Design the work.<br><em>Direct the run.</em></h1>
-          <p class="hero-lede">A shared way to tackle complex goals with specialist AI agents. Shape the loop together, see the work move, and make the calls that matter.</p>
+          <p class="hero-lede">LoopARD is an agent skill for designing and coordinating multi-agent workflows in Codex and Claude Code.</p>
           <div class="hero-actions"><a class="button" href="#install">Install LoopARD <span aria-hidden="true">↗</span></a><span>For Codex & Claude Code<br><b>MIT · free for commercial use</b></span></div>
         </div>
         <div class="hero-art" aria-hidden="true"><span class="art-orbit art-orbit-one"></span><span class="art-orbit art-orbit-two"></span><span class="art-cross">+</span><img src="{{ $leopard.RelPermalink }}" alt=""><span class="art-label">PANTHERA PARDUS / IN MOTION</span></div>
