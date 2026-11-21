@@ -170,23 +170,69 @@
           <p>A local, read-only dashboard tracks progress, milestones, blockers and decisions during a run.</p>
           <p class="privacy-note">Prompts and full agent responses stay out of the dashboard.</p>
         </div>
-        <figure class="log">
+        <figure class="log" aria-labelledby="log-title" data-ui>
           <div class="log-header"><span>LOOPARD / EVENTS LOG</span><span>ILLUSTRATIVE VIEW</span></div>
-          <div class="log-title"><strong>A run history that keeps decisions in context.</strong></div>
-          <ol class="events">
-<li><span class="event-time">09:41</span><span class="event-dot"></span><span><strong>Goal and checks agreed</strong><small>Outcome and acceptance criteria recorded</small></span></li>
-<li class="decision"><span class="event-time">09:42</span><span class="event-dot"></span><span><strong>Decision needed</strong><small>Include archived records, or focus on active work?</small></span></li>
-<li><span class="event-time">09:45</span><span class="event-dot"></span><span><strong>Work split</strong><small>Implementation, tests and documentation assigned</small></span></li>
-<li><span class="event-time">09:49</span><span class="event-dot"></span><span><strong>Review finding</strong><small>Some existing records have no assigned owner</small></span></li>
-</ol>
-
+          <h3 class="log-title" id="log-title">Building an analytics dashboard</h3>
+          {{ $events := slice
+            (dict "time" "09:41" "title" "Goal and checks agreed" "detail" "Agreed on metrics, charts, filters and acceptance checks.")
+            (dict "time" "09:47" "title" "Frontend agent completed" "detail" "Built charts and date filters.")
+            (dict "time" "09:54" "title" "Backend agent completed" "detail" "Added the analytics API and data queries.")
+            (dict "time" "10:02" "title" "Test agent completed" "detail" "Verified metric accuracy and key dashboard flows.")
+            (dict "time" "10:05" "title" "Insights agent completed" "detail" "Analyzed the data and summarized trends in the key metrics.")
+            (dict "time" "10:08" "title" "Independent review completed" "detail" "Checked the build against the agreed scope.")
+            (dict "time" "10:09" "title" "Review needed" "detail" "Decide whether to ship or request changes." "decision" true)
+          }}
+          <ol class="events" role="list">
+            {{ range $events }}
+              <li{{ if .decision }} class="decision"{{ end }}>
+                <time class="event-time" datetime="{{ .time }}">{{ .time }}</time>
+                <span class="event-marker" aria-hidden="true">{{ if not .decision }}<svg viewBox="0 0 16 16" width="13" height="13" focusable="false"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ end }}</span>
+                <div><strong>{{ .title }}</strong><small>{{ .detail }}</small></div>
+              </li>
+            {{ end }}
+          </ol>
         </figure>
       </div>
     </section>
 
     <section class="control section-pad" id="control" aria-labelledby="control-title"><div class="wrap control-grid"><div><p class="kicker">FIG. 04 / HUMAN CONTROL</p><h2 id="control-title">Make room for<br><em>human decisions.</em></h2></div><div class="control-right"><p>A workflow can include human checkpoints when a decision is needed. A checkpoint can wait for your answer; whether active agents pause depends on the workflow and harness.</p><div class="decision-line" role="img" aria-label="An optional human checkpoint in a workflow"><span>WORK</span><span class="decision-track"></span><span class="decision-gate">OPTIONAL<br>CHECKPOINT</span><span class="decision-track after"></span><span>NEXT STEP</span></div><span class="control-caption">DECISIONS CAN BE PART OF THE WORKFLOW.</span></div></div></section>
 
-    <section class="install section-pad" id="install" aria-labelledby="install-title"><div class="wrap install-grid"><div><p class="kicker">FIELD KIT / INSTALLATION</p><h2 id="install-title">Ready to make<br><em>a working loop?</em></h2><p>LoopARD is Christian Guzman’s Agent Skill for Codex and Claude Code. MIT licensed and free for commercial use.</p></div><div class="install-panel"><div class="install-panel-top"><span>01 / INSTALL WITH SKILLS CLI</span><span>↘</span></div><div class="install-command"><span>CODEX</span><pre><code>npx skills add h-4vok/loopard --skill loopard -a codex</code></pre></div><div class="install-command"><span>CLAUDE CODE</span><pre><code>npx skills add h-4vok/loopard --skill loopard -a claude-code</code></pre></div><p>LoopARD handles runtime setup the first time you use it.</p>{{ with .Params.resource.repository }}<a href="{{ . }}">View source & license <span aria-hidden="true">↗</span></a>{{ end }}</div></div></section>
+    <section class="install section-pad" id="install" aria-labelledby="install-title">
+      <div class="wrap install-grid">
+        <div>
+          <p class="kicker">FIELD KIT / INSTALLATION</p>
+          <h2 id="install-title">Ready to make<br><em>a working loop?</em></h2>
+          <p class="install-intro">Install LoopARD for Codex or Claude Code, then try the analytics dashboard example. LoopARD is Christian Guzman’s Agent Skill, MIT licensed and free for commercial use.</p>
+        </div>
+        <div class="install-panel">
+          <h3 class="install-panel-top">Install with Skills CLI</h3>
+          <noscript><p>Select the command or prompt to copy it manually.</p></noscript>
+          {{ $snippets := slice
+            (dict "label" "Codex" "copyLabel" "Copy the Codex install command" "text" "npx skills add h-4vok/loopard --skill loopard -a codex")
+            (dict "label" "Claude Code" "copyLabel" "Copy the Claude Code install command" "text" "npx skills add h-4vok/loopard --skill loopard -a claude-code")
+            (dict "label" "First prompt (example)" "copyLabel" "Copy the example first prompt" "text" "Use LoopARD to build an analytics dashboard with frontend, backend, test and insights agents. Have the insights agent analyze the data and summarize the key findings." "prompt" true)
+          }}
+          {{ range $snippets }}
+            <div class="install-command{{ if .prompt }} install-prompt{{ end }}">
+              <span>{{ .label }}</span>
+              <div class="install-snippet">
+                <pre><code>{{ .text }}</code></pre>
+                <button class="install-copy" type="button" aria-label="{{ .copyLabel }}" hidden>
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="6.5" width="10.5" height="10.5" rx="2"/><path d="M4 13.5h-.5A1.5 1.5 0 0 1 2 12V3.5A1.5 1.5 0 0 1 3.5 2H12a1.5 1.5 0 0 1 1.5 1.5V4"/></svg>
+                </button>
+              </div>
+              <p class="install-status" role="status"></p>
+            </div>
+          {{ end }}
+          <div class="install-panel-footer">
+            <p>LoopARD handles runtime setup the first time you use it.</p>
+            <a class="install-github" href="https://github.com/" aria-label="GitHub homepage">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    {{ $installScript := resources.Get "js/loopard-install.js" | js.Build (dict "minify" true) | fingerprint }}
+    <script src="{{ $installScript.RelPermalink }}" defer integrity="{{ $installScript.Data.Integrity }}"></script>
   </main>
   <footer><div class="wrap footer-inner"><span class="footer-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="brand-orbit" cx="24" cy="24" r="22"/><path class="brand-loop" d="M15 25a9 9 0 1 1 9 9h-3m0 0 4-4m-4 4 4 4"/><path class="brand-rosette" d="M31 14c4-2 8 2 6 6-1 3-5 5-8 3-3-2-2-7 2-9Z"/><circle class="brand-rosette-core" cx="32" cy="19" r="2"/></svg>Loop<span>ARD</span></span><span>AN AGENT SKILL BY CHRISTIAN GUZMAN</span><a href="{{ site.Home.RelPermalink }}">christianguzman.uk ↗</a></div></footer>
 </div>
