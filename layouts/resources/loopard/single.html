@@ -19,8 +19,8 @@
       <div class="hero-inner wrap">
         <div class="hero-copy">
           <p class="kicker"><span class="kicker-mark">✳</span> FIELD GUIDE / 001 <span class="kicker-rule"></span> AN AGENT SKILL</p>
-          <h1>Design the work.<br><em>Direct the run.</em></h1>
-          <p class="hero-lede">LoopARD is an agent skill for designing and coordinating multi-agent workflows in Codex and Claude Code.</p>
+          <h1>Bring the goal.<br><em>Shape the team.</em></h1>
+          <p class="hero-lede">LoopARD helps you shape the workflow, coordinates specialist agents, and keeps you involved when decisions need your input.</p>
           <div class="hero-actions"><a class="button" href="#install">Install LoopARD <span aria-hidden="true">↗</span></a><span>For Codex & Claude Code<br><b>MIT · free for commercial use</b></span></div>
         </div>
         <div class="hero-art" aria-hidden="true"><span class="art-orbit art-orbit-one"></span><span class="art-orbit art-orbit-two"></span><span class="art-cross">+</span><img src="{{ $leopard.RelPermalink }}" alt=""><span class="art-label">PANTHERA PARDUS / IN MOTION</span></div>
@@ -31,12 +31,12 @@
     <section class="flow-section section-pad" aria-labelledby="flow-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="kicker">Development example / Multi-agent orchestration</p>
+          <p class="kicker">One possible workflow / Multi-agent orchestration</p>
           <h2 id="flow-title">One goal.<br><em>A coordinated team.</em></h2>
           <p class="workflow-definition">A <dfn>loop</dfn> is a cycle of planning, building, checking results and refining the work. A <dfn>harness</dfn> is the host environment that runs the agents and determines how they can exchange work and feedback.</p>
         </div>
         <figure class="workflow-board" aria-labelledby="workflow-title" aria-describedby="workflow-caption">
-          <header class="workflow-header" id="workflow-title">Example workflow <span aria-hidden="true">/</span> Build an analytics dashboard</header>
+          <header class="workflow-header" id="workflow-title">Example workflow <span aria-hidden="true">/</span> From goal to outcome</header>
           <div class="workflow-map">
             <svg class="workflow-routes" aria-hidden="true" focusable="false">
               <defs>
@@ -52,8 +52,8 @@
             <div class="workflow-step workflow-goal">
               <div class="workflow-card">
                 <span class="workflow-label">Your goal</span>
-                <h3>Build an analytics dashboard</h3>
-                <p>Make key metrics easy to find with charts and filters.</p>
+                <h3>Define your goal</h3>
+                <p>Share what you want to achieve.</p>
               </div>
             </div>
             {{ $mapLead := $controlRoom.Resize "224x webp q82" }}
@@ -61,7 +61,7 @@
               <div class="workflow-card">
                 <span class="workflow-label">Orchestrator</span>
                 <h3>LoopARD</h3>
-                <p>Agree on the goal, scope and checks together.</p>
+                <p>Helps shape the plan and coordinates the work.</p>
                 <img src="{{ $mapLead.RelPermalink }}" width="{{ $mapLead.Width }}" height="{{ $mapLead.Height }}" alt="" loading="lazy" decoding="async">
               </div>
             </div>
@@ -69,7 +69,7 @@
               <div class="workflow-card">
                 <span class="workflow-label">Plan</span>
                 <h3>Plan the work</h3>
-                <p>Split the work, assign roles and agree how to verify the result.</p>
+                <p>LoopARD proposes roles, tasks and checks for you to review.</p>
               </div>
             </div>
             <div class="workflow-step workflow-team">
@@ -77,10 +77,10 @@
                 <h3 class="workflow-label" id="workflow-team-title">Parallel specialists</h3>
                 <ul aria-labelledby="workflow-team-title">
                   {{ $agents := slice
-                    (dict "id" "frontend" "name" "Frontend agent" "task" "Builds charts and filters.")
-                    (dict "id" "backend" "name" "Backend agent" "task" "Builds APIs and data queries.")
-                    (dict "id" "tests" "name" "Test agent" "task" "Checks metrics and key flows.")
-                    (dict "id" "insights" "name" "Insights agent" "task" "Analyzes data and produces insights.")
+                    (dict "id" "frontend" "name" "Frontend agent" "task" "Works on the interface.")
+                    (dict "id" "backend" "name" "Backend agent" "task" "Works on the underlying logic.")
+                    (dict "id" "tests" "name" "Test agent" "task" "Checks the work against the plan.")
+                    (dict "id" "insights" "name" "Insights agent" "task" "Analyzes information and shares findings.")
                   }}
                   {{ range $agents }}
                     {{ $portrait := (resources.Get (printf "images/resources/loopard/agent-%s.png" .id)).Resize "192x webp q84" }}
@@ -95,10 +95,10 @@
             <div class="workflow-step workflow-workspace">
               <div class="workflow-card">
                 <span class="workflow-label">Shared workspace</span>
-                <h3>Integrate the build</h3>
-                <p>Combine charts, APIs and tests in one branch.</p>
+                <h3>Bring work together</h3>
+                <p>LoopARD coordinates the work in a shared workspace.</p>
                 <div class="workflow-preview" aria-hidden="true">
-                  <span>Analytics overview</span>
+                  <span>Work in progress</span>
                   <svg viewBox="0 0 180 58" width="180" height="58" focusable="false">
                     <path class="workflow-preview-grid" d="M0 12H180M0 30H180M0 48H180"/>
                     <path class="workflow-preview-area" d="M0 48C12 46 16 37 28 39S46 46 57 34S76 25 88 30S103 20 115 22S133 30 145 16S168 18 180 5V58H0Z"/>
@@ -111,14 +111,14 @@
               <div class="workflow-card">
                 <span class="workflow-label">Human decision</span>
                 <h3>Your call</h3>
-                <p>Review the result and decide whether to ship, revise or run another pass.</p>
+                <p>Review the result and decide what happens next.</p>
               </div>
             </div>
             <div class="workflow-reviews">
               <section class="workflow-card">
                 <span class="workflow-label">Optional</span>
                 <h3>Independent review</h3>
-                <p>Check the build against the agreed requirements.</p>
+                <p>Check the work against the agreed requirements.</p>
               </section>
               <section class="workflow-card">
                 <span class="workflow-label">Optional</span>
@@ -146,14 +146,14 @@
         <div class="method-intro">
           <p class="kicker">FIG. 02 / THE METHOD</p>
           <h2 id="method-title">A loop you<br>can <em>shape.</em></h2>
-          <p>Agree the plan before agents start. Review what changes as the work develops. Adjust the next step together.</p>
+          <p>LoopARD helps you agree on a plan, coordinates the work and brings decisions back to you as the run unfolds.</p>
         </div>
         {{ $turns := slice
-          (dict "prompt" "Help me build an analytics dashboard." "reply" "Let’s agree on the scope. We could use frontend, backend and test agents, plus an insights agent to analyze the data.")
-          (dict "prompt" "Yes, let’s refine the plan." "reply" "What data should the dashboard cover?")
+          (dict "prompt" "Help me work towards my goal." "reply" "Let’s shape a workflow together. I can coordinate specialists and bring decisions back to you.")
+          (dict "prompt" "Yes, let’s shape the plan." "reply" "What outcome would you like to achieve?")
         }}
         <figure class="method-conversation">
-          {{ partial "components/claude-desktop-window.html" (dict "state" "conversation" "conversation" (dict "title" "Analytics dashboard plan" "turns" $turns)) }}
+          {{ partial "components/claude-desktop-window.html" (dict "state" "conversation" "conversation" (dict "title" "Shape the workflow" "turns" $turns)) }}
           <figcaption>Illustrative conversation. You decide when the run begins.</figcaption>
         </figure>
       </div>
@@ -172,15 +172,15 @@
         </div>
         <figure class="log" aria-labelledby="log-title" data-ui>
           <div class="log-header"><span>LOOPARD / EVENTS LOG</span><span>ILLUSTRATIVE VIEW</span></div>
-          <h3 class="log-title" id="log-title">Building an analytics dashboard</h3>
+          <h3 class="log-title" id="log-title">A run in progress</h3>
           {{ $events := slice
-            (dict "time" "09:41" "title" "Goal and checks agreed" "detail" "Agreed on metrics, charts, filters and acceptance checks.")
-            (dict "time" "09:47" "title" "Frontend agent completed" "detail" "Built charts and date filters.")
-            (dict "time" "09:54" "title" "Backend agent completed" "detail" "Added the analytics API and data queries.")
-            (dict "time" "10:02" "title" "Test agent completed" "detail" "Verified metric accuracy and key dashboard flows.")
-            (dict "time" "10:05" "title" "Insights agent completed" "detail" "Analyzed the data and summarized trends in the key metrics.")
-            (dict "time" "10:08" "title" "Independent review completed" "detail" "Checked the build against the agreed scope.")
-            (dict "time" "10:09" "title" "Review needed" "detail" "Decide whether to ship or request changes." "decision" true)
+            (dict "time" "09:41" "title" "Goal and checks agreed" "detail" "The outcome and checks were agreed together.")
+            (dict "time" "09:47" "title" "Frontend agent completed" "detail" "Interface work is ready to review.")
+            (dict "time" "09:54" "title" "Backend agent completed" "detail" "The underlying work is ready to review.")
+            (dict "time" "10:02" "title" "Test agent completed" "detail" "Checked the work against the plan.")
+            (dict "time" "10:05" "title" "Insights agent completed" "detail" "Summarized the findings.")
+            (dict "time" "10:08" "title" "Independent review completed" "detail" "Checked the work against the agreed scope.")
+            (dict "time" "10:09" "title" "Decision needed" "detail" "Decide whether to proceed or request changes." "decision" true)
           }}
           <ol class="events" role="list">
             {{ range $events }}
@@ -202,7 +202,7 @@
         <div>
           <p class="kicker">FIELD KIT / INSTALLATION</p>
           <h2 id="install-title">Ready to make<br><em>a working loop?</em></h2>
-          <p class="install-intro">Install LoopARD for Codex or Claude Code, then try the analytics dashboard example. LoopARD is Christian Guzman’s Agent Skill, MIT licensed and free for commercial use.</p>
+          <p class="install-intro">Install LoopARD for Codex or Claude Code, then bring your goal. LoopARD is Christian Guzman’s Agent Skill, MIT licensed and free for commercial use.</p>
         </div>
         <div class="install-panel">
           <h3 class="install-panel-top">Install with Skills CLI</h3>
@@ -210,7 +210,7 @@
           {{ $snippets := slice
             (dict "label" "Codex" "copyLabel" "Copy the Codex install command" "text" "npx skills add h-4vok/loopard --skill loopard -a codex")
             (dict "label" "Claude Code" "copyLabel" "Copy the Claude Code install command" "text" "npx skills add h-4vok/loopard --skill loopard -a claude-code")
-            (dict "label" "First prompt (example)" "copyLabel" "Copy the example first prompt" "text" "Use LoopARD to build an analytics dashboard with frontend, backend, test and insights agents. Have the insights agent analyze the data and summarize the key findings." "prompt" true)
+            (dict "label" "First prompt (example)" "copyLabel" "Copy the example first prompt" "text" "Use LoopARD to help me shape a workflow for my goal." "prompt" true)
           }}
           {{ range $snippets }}
             <div class="install-command{{ if .prompt }} install-prompt{{ end }}">
