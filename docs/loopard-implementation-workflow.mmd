@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    actor User
+    participant O as Orchestrator
+    participant I as Implementer<br/>(GPT-6.2 Sol, high)
+    participant Q as UI tester<br/>(GPT-6.1 Terra, high)
+
+    User->>O: Approve the implementation and provide direction
+    loop For each task, in sequence
+        O->>I: Assign task, approved designs, scope and acceptance criteria
+        Note over I: Implement and run initial checks.<br/>Make the Claude component reusable when the task needs it.
+        I-->>O: Report changes, checks and outstanding concerns
+        O->>O: Review delivery and decide what QA should verify
+        O->>Q: Request independent UI testing with expected behavior
+        Q-->>O: Report evidence, failures and limitations
+        O->>O: Assess findings and decide whether fixes are needed
+        loop Up to five fix and retest rounds per task
+            O->>I: Request focused fixes (medium effort when practical)
+            Note over O,I: Use a new implementer for medium effort<br/>if the existing agent cannot change effort.
+            I-->>O: Report fixes and initial checks
+            O->>Q: Request a retest of affected behavior
+            Q-->>O: Report retest results
+            O->>O: Decide whether the task is ready
+        end
+        Note over O: If issues remain after five rounds, stop the loop<br/>and report the unresolved items to the user.
+        O->>O: Integrate and commit the completed task
+        Note over O: Include the existing hugo_stats.json change<br/>in the first commit.
+    end
+    O->>Q: Request an independent review of the complete experience
+    Q-->>O: Report desktop, mobile and interaction findings
+    O->>O: Resolve findings and verify the final state
+    O-->>User: Present the branch, validation and remaining limitations

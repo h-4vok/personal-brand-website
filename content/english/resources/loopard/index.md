@@ -1,6 +1,6 @@
 +++
 title = "LoopARD: Design Multi-Agent Work Loops Together"
-description = "Turn a complex goal into a clear plan for coordinated AI agents. LoopARD helps you design the work, review progress, and steer the run."
+description = "LoopARD helps you shape the workflow, coordinates specialist agents, and keeps you involved when decisions need your input."
 keywords = ["multi-agent orchestration", "agent orchestration skill", "Codex multi-agent", "Claude Code agents", "Agent Skills"]
 author = "Christian Guzman"
 image = "images/resources/loopard/loopard-social.png"
