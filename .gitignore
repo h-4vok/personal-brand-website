@@ -21,3 +21,5 @@ mockups/
 
 # Ignore serena/headroom folders
 .serena/
+# LoopARD local run data
+.loopard/
