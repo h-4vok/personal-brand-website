@@ -1,0 +1,21 @@
+.article-stat {
+  margin: 2.5rem auto;
+  text-align: center;
+}
+
+.article-stat-value {
+  color: var(--brand-secondary);
+  font-size: clamp(5rem, 14vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.article-stat figcaption {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  line-height: 1.45;
+  margin: 0.75rem auto 0;
+  max-width: 40ch;
+  text-wrap: balance;
+}
